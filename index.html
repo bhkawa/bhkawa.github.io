@@ -64,11 +64,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 <main id="top">
 <style>
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:clamp(32px,5vw,64px);align-items:end;padding-block:clamp(40px,7vw,96px) clamp(48px,6vw,80px)}
-.hero-l{display:flex;flex-direction:column;gap:30px}
+.hero-l{display:flex;flex-direction:column;gap:30px;container-type:inline-size}
 .eyebrow{margin:0;font-weight:700;font-size:13px;letter-spacing:.16em;color:var(--mute)}
 .hero h1{margin:0;line-height:.88}
-.hero h1 .sub{display:block;font-size:clamp(36px,5.4vw,84px);margin-bottom:10px}
-.hero h1 .big{display:block;overflow:hidden;white-space:nowrap;font-size:clamp(48px,8.2vw,136px);color:var(--blue);padding-bottom:8px}
+.hero h1 .sub{display:block;font-size:min(10.6cqi,66px);white-space:nowrap;margin-bottom:14px}
+.hero h1 .big .ln{display:block;overflow:hidden;padding:0 .08em .22em 0;margin-bottom:-.16em}
+.hero h1 .big{display:block;white-space:nowrap;letter-spacing:-.05em;line-height:.92;font-size:min(14.5cqi,112px);color:var(--blue);padding-bottom:8px}
 .ltr{display:inline-block;transform:translateY(110%);opacity:0;animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
 .introrow{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between}
 .intro{display:flex;flex-direction:column;gap:12px;flex:1 1 380px}
@@ -96,7 +97,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="wrap hero">
   <div class="hero-l">
     <p class="eyebrow fade-up scr">PORTFOLIO 2025—2026</p>
-    <h1><span class="sub lite fade-up scr" style="animation-delay:.1s">3D Motion</span><span class="big disp" id="bigword" aria-label="DESIGNER"></span></h1>
+    <h1><span class="sub lite fade-up scr" style="animation-delay:.1s">3D Motion Designer</span><span class="big disp" id="bigword" aria-label="Kang ByoungHyoun"></span></h1>
     <div class="introrow">
       <div class="intro fade-up" style="animation-delay:.7s"><i></i>
         <p><strong style="font-weight:800">움직임으로 상상을 표현하는 디자이너입니다.</strong><br>머릿속에만 있던 캐릭터와 세계를 3D로 빚어, 화면과 공간 위에서 살아 움직이게 만듭니다.</p>
@@ -111,7 +112,6 @@ button{font:inherit;color:inherit;cursor:pointer}
     <span class="yr">2025—2026</span>
     <div class="badge"><svg viewBox="0 0 100 100"><defs><path id="cp" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-size="10.4" font-weight="800" fill="#fff" ><textPath href="#cp" textLength="236" lengthAdjust="spacing">3D MOTION DESIGNER • KANG BYOUNGHYOUN •</textPath></text></svg><span>✶</span></div>
     <img class="mas" src="img/mascot.webp" alt="">
-    <div class="who">3D Motion Designer<br>Kang ByoungHyoun</div>
   </div>
 </section>
 
@@ -425,7 +425,7 @@ const mqH=a=>{const s=a.map(t=>`<span>${t} ✶</span>`).join('');return s+s};
 $('#mq1').innerHTML=mqH(mqT);$('#mq2').innerHTML=mqH(['VESTIGE','쐐기를 박다','달무리 꼭두정원','날아라! 두댜디-!','TWOSOME PLACE']);
 
 /* hero letters */
-$('#bigword').innerHTML=[...'DESIGNER'].map((c,i)=>`<span class="ltr" aria-hidden="true" style="animation-delay:${.25+i*.05}s">${c}</span>`).join('');
+{let k=0;$('#bigword').innerHTML=['Kang','ByoungHyoun'].map(w=>`<span class="ln">${[...w].map(c=>`<span class="ltr" aria-hidden="true" style="animation-delay:${.25+(k++)*.04}s">${c}</span>`).join('')}</span>`).join('')}
 
 /* work grid */
 const F=[['all','All'],['personal','Personal'],['team','Team']];
